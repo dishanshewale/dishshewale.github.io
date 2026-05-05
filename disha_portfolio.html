@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disha Shewale — Microbiologist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --charcoal: #1a1a1e;
+  --charcoal-light: #22222a;
+  --charcoal-mid: #2a2a34;
+  --grey: #3a3a48;
+  --grey-light: #5a5a6e;
+  --white: #f5f5f7;
+  --white-dim: rgba(245,245,247,0.7);
+  --gold: #d4a843;
+  --gold-light: #e8c06a;
+  --gold-dim: rgba(212,168,67,0.15);
+  --gold-glow: rgba(212,168,67,0.4);
+  --glass: rgba(30,30,38,0.75);
+  --glass-border: rgba(212,168,67,0.12);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--charcoal);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+#cursor {
+  position: fixed; top: 0; left: 0;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+  transform: translate(-50%, -50%);
+}
+#cursor-ring {
+  position: fixed; top: 0; left: 0;
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.18s cubic-bezier(0.25,0.46,0.45,0.94);
+  opacity: 0.6;
+}
+body:hover #cursor { opacity: 1; }
+a:hover ~ #cursor, button:hover ~ #cursor { transform: translate(-50%,-50%) scale(2.5); }
+
+/* ===== NOISE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1; opacity: 0.35;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--charcoal); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ===== LOADING SCREEN ===== */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--charcoal);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 10000;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.fade-out { opacity: 0; visibility: hidden; }
+.loader-initials {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(64px,10vw,96px);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--white));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 32px;
+  animation: pulseIn 0.6s ease forwards;
+}
+@keyframes pulseIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+.loader-bar-track {
+  width: 200px; height: 2px;
+  background: var(--grey);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.loader-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 2px;
+  animation: loadBar 1.8s ease forwards;
+}
+@keyframes loadBar {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.loader-text {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--grey-light);
+  font-family: 'Syne', sans-serif;
+}
+
+/* ===== PARTICLE CANVAS ===== */
+#particle-canvas {
+  position: fixed; inset: 0;
+  z-index: 0;
+  opacity: 0.45;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+section {
+  position: relative;
+  z-index: 2;
+  padding: 100px 0;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 18px 0;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(20,20,26,0.7);
+  border-bottom: 1px solid var(--glass-border);
+  transition: all 0.3s ease;
+}
+nav.scrolled { padding: 12px 0; box-shadow: 0 4px 40px rgba(0,0,0,0.5); }
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex; gap: 8px; list-style: none;
+}
+.nav-links a {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  text-decoration: none;
+  padding: 8px 14px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 14px; right: 14px;
+  height: 1.5px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px; cursor: pointer;
+  padding: 4px;
+}
+.nav-hamburger span {
+  display: block; width: 22px; height: 1.5px;
+  background: var(--white);
+  transition: all 0.3s ease;
+}
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding-top: 80px;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 60px;
+  align-items: center;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  padding: 8px 16px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 100px;
+  background: var(--gold-dim);
+}
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: blink 2s ease infinite;
+}
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.hero-name {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(48px, 7vw, 84px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, var(--white) 0%, var(--white-dim) 40%, var(--gold-light) 70%, var(--white) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmerName 4s linear infinite;
+}
+@keyframes shimmerName {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--white-dim);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+.hero-location {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px;
+  color: var(--grey-light);
+  margin-bottom: 40px;
+  font-family: 'Syne', sans-serif;
+  letter-spacing: 0.05em;
+}
+.hero-ctas {
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+.btn-primary {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  padding: 14px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px var(--gold-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--gold-glow);
+}
+.btn-outline {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--gold);
+  padding: 14px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: none;
+  transition: all 0.3s ease;
+}
+.btn-outline:hover {
+  background: var(--gold-dim);
+  transform: translateY(-2px);
+}
+
+/* ===== 3D FLOATING CARD ===== */
+.hero-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 36px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px var(--glass-border);
+  animation: floatCard 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease;
+}
+@keyframes floatCard {
+  0%,100% { transform: translateY(0px) rotate3d(1,1,0,0deg); }
+  33% { transform: translateY(-12px) rotate3d(1,0,0,2deg); }
+  66% { transform: translateY(-6px) rotate3d(0,1,0,-1.5deg); }
+}
+.card-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-label::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--gold-dim), transparent);
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.stat-item {
+  text-align: center;
+  padding: 16px;
+  background: rgba(212,168,67,0.06);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+.stat-item:hover {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  box-shadow: 0 0 20px var(--gold-dim);
+}
+.stat-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey-light);
+  font-family: 'Syne', sans-serif;
+}
+.card-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+  margin: 20px 0;
+}
+.card-info {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.card-info-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--white-dim);
+}
+.card-info-row span:first-child {
+  color: var(--gold);
+  font-size: 15px;
+  width: 20px;
+}
+
+/* ===== SECTION HEADERS ===== */
+.section-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-tag::before {
+  content: '';
+  width: 30px; height: 1.5px;
+  background: var(--gold);
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px,5vw,52px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 60px;
+  color: var(--white);
+}
+.section-title em {
+  font-style: normal;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ===== SKILLS ===== */
+#skills { background: transparent; }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  margin-bottom: 60px;
+}
+.skill-category {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 28px;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.skill-category:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 30px var(--gold-dim);
+}
+.skill-cat-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.skill-bar-item { margin-bottom: 18px; }
+.skill-bar-header {
+  display: flex; justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--white-dim);
+}
+.skill-bar-track {
+  height: 4px;
+  background: var(--grey);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 4px;
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.25,0.46,0.45,0.94);
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+.chips-container {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.chip {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--glass-border);
+  color: var(--white-dim);
+  background: rgba(255,255,255,0.03);
+  transition: all 0.25s ease;
+  cursor: default;
+}
+.chip:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-dim);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px var(--gold-dim);
+}
+
+/* ===== TIMELINE ===== */
+#experience { background: var(--charcoal-light); }
+.timeline {
+  position: relative;
+  padding-left: 50px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 14px; top: 0; bottom: 0;
+  width: 1.5px;
+  background: linear-gradient(180deg, var(--gold), var(--gold-dim), transparent);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 60px;
+}
+.timeline-dot {
+  position: absolute;
+  left: -43px; top: 6px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--charcoal);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 12px var(--gold-glow);
+  transition: all 0.3s ease;
+}
+.timeline-item:hover .timeline-dot {
+  background: var(--gold);
+  transform: scale(1.3);
+  box-shadow: 0 0 20px var(--gold-glow);
+}
+.timeline-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 28px;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+  cursor: default;
+}
+.timeline-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 40px var(--gold-dim), 0 8px 30px rgba(0,0,0,0.4);
+  transform: translateX(4px);
+}
+.timeline-period {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.timeline-role {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.timeline-org {
+  font-size: 13px;
+  color: var(--grey-light);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.timeline-bullets { list-style: none; }
+.timeline-bullets li {
+  font-size: 14px;
+  color: var(--white-dim);
+  line-height: 1.6;
+  padding: 6px 0;
+  padding-left: 18px;
+  position: relative;
+}
+.timeline-bullets li::before {
+  content: '▸';
+  position: absolute; left: 0;
+  color: var(--gold);
+  font-size: 10px;
+  top: 9px;
+}
+
+/* ===== PROJECTS ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+  gap: 28px;
+}
+.project-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 32px;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  cursor: default;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gold-dim) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.project-card:hover::before { opacity: 1; }
+.project-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px var(--gold-dim);
+}
+.project-emoji {
+  font-size: 36px;
+  margin-bottom: 16px;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(212,168,67,0.3));
+}
+.project-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 1;
+}
+.project-desc {
+  font-size: 14px;
+  color: var(--white-dim);
+  line-height: 1.65;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+.project-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  position: relative; z-index: 1;
+}
+.project-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(212,168,67,0.1);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+}
+
+/* ===== EDUCATION ===== */
+#education { background: var(--charcoal-light); }
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 24px;
+}
+.edu-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 28px;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+.edu-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 25px var(--gold-dim);
+  transform: translateY(-4px);
+}
+.edu-degree {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.edu-institution {
+  font-size: 12px;
+  color: var(--grey-light);
+  margin-bottom: 14px;
+  line-height: 1.4;
+  font-style: italic;
+}
+.edu-score {
+  display: inline-block;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: var(--gold-dim);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+/* ===== LANGUAGES ===== */
+.lang-grid {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  margin-top: 60px;
+}
+.lang-badge {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 22px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  backdrop-filter: blur(12px);
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: all 0.3s ease;
+}
+.lang-badge:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 20px var(--gold-dim);
+}
+.lang-flag { font-size: 20px; }
+
+/* ===== CONTACT ===== */
+#contact { background: transparent; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 24px;
+}
+.contact-card {
+  display: flex; align-items: center; gap: 18px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+}
+.contact-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 30px var(--gold-dim);
+  transform: translateY(-3px);
+}
+.contact-icon {
+  width: 50px; height: 50px;
+  border-radius: 12px;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px var(--gold-dim);
+}
+.contact-info-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.contact-info-val {
+  font-size: 14px;
+  color: var(--white-dim);
+}
+
+/* ===== AVATAR RIPPLE ===== */
+.contact-avatar-wrap {
+  display: flex; justify-content: center;
+  margin-bottom: 60px;
+}
+.avatar-ring {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar-circle {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--charcoal);
+  position: relative; z-index: 2;
+  box-shadow: 0 0 40px var(--gold-glow);
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  animation: rippleOut 3s ease-out infinite;
+  opacity: 0;
+}
+.ripple:nth-child(1) { width: 130px; height: 130px; animation-delay: 0s; }
+.ripple:nth-child(2) { width: 170px; height: 170px; animation-delay: 1s; }
+.ripple:nth-child(3) { width: 210px; height: 210px; animation-delay: 2s; }
+@keyframes rippleOut {
+  0% { opacity: 0.6; transform: scale(0.8); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+/* ===== FOOTER ===== */
+footer {
+  position: relative; z-index: 2;
+  padding: 30px 0;
+  border-top: 1px solid var(--glass-border);
+  text-align: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: var(--grey-light);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+}
+@media (max-width: 680px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--charcoal);
+    padding: 20px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  section { padding: 70px 0; }
+  .timeline { padding-left: 36px; }
+}
+
+/* ===== MOBILE NAV ===== */
+.nav-links-wrap { position: relative; }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-initials">DS</div>
+  <div class="loader-bar-track">
+    <div class="loader-bar"></div>
+  </div>
+  <div class="loader-text">Loading Portfolio</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- PARTICLE CANVAS -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">DS</a>
+    <div class="nav-links-wrap">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag">MSc Microbiology · Available for Opportunities</div>
+        <h1 class="hero-name">Disha<br>Shewale</h1>
+        <p class="hero-subtitle">Microbiologist specializing in biosurfactant research, bioprocess optimization & quality control for pharma and biotech.</p>
+        <p class="hero-location">
+          <span>📍</span> Vapi, Gujarat, India
+        </p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn-primary">Get in Touch</a>
+          <a href="#experience" class="btn-outline">View Research</a>
+        </div>
+      </div>
+      <div class="hero-card" id="heroCard">
+        <div class="card-label">Profile Stats</div>
+        <div class="stat-grid">
+          <div class="stat-item">
+            <div class="stat-number">4+</div>
+            <div class="stat-label">Months Research</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">64%</div>
+            <div class="stat-label">MSc SGPA</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Lab Techniques</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Languages</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-info">
+          <div class="card-info-row"><span>🔬</span> <span>Biosurfactant Research</span></div>
+          <div class="card-info-row"><span>🧫</span> <span>GLP & BSL-2 Certified</span></div>
+          <div class="card-info-row"><span>📧</span> <span>shewaledisha03@gmail.com</span></div>
+          <div class="card-info-row"><span>📞</span> <span>+91 7698126374</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT (anchor) -->
+<div id="about"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-tag">Core Competencies</div>
+    <h2 class="section-title">Technical <em>Skills</em></h2>
+
+    <div class="skills-grid">
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">Microbiology & Research</div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Aseptic Techniques</span><span>92%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Microbial Characterization</span><span>88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Fermentation & Bioprocess</span><span>85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Biosurfactant Screening</span><span>90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-1">
+        <div class="skill-cat-title">Analytical & QC</div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>GLP / SOP Compliance</span><span>95%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>UV-Vis Spectrophotometry</span><span>82%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>FTIR Analysis</span><span>78%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>BSL-2 Safety Protocols</span><span>95%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="chips-container">
+        <span class="chip">Gram Staining</span>
+        <span class="chip">Media Formulation</span>
+        <span class="chip">Oil Displacement Assay</span>
+        <span class="chip">E24 Emulsification Index</span>
+        <span class="chip">Surface Tension Assay</span>
+        <span class="chip">Agar Well Diffusion</span>
+        <span class="chip">Centrifugation</span>
+        <span class="chip">Solvent Extraction</span>
+        <span class="chip">Autoclave / Oven Sterilization</span>
+        <span class="chip">MS Excel</span>
+        <span class="chip">Growth Curve Plotting</span>
+        <span class="chip">Scientific Writing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-tag">Professional History</div>
+    <h2 class="section-title">Research <em>Experience</em></h2>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-period">Dec 2025 — Mar 2026</div>
+          <div class="timeline-role">MSc Research Candidate</div>
+          <div class="timeline-org">KBS Commerce and Nataraj Professional Sciences College, VNSGU-Surat</div>
+          <ul class="timeline-bullets">
+            <li><strong>Project:</strong> Studies on Biosurfactant-producing Microorganisms Isolated from Oil-contaminated Soil — Screening, Production, Optimization, Characterization & Applications in Bioremediation & Agriculture.</li>
+            <li><strong>Strain Characterization:</strong> Isolated and identified Isolate DD9 using morphological and biochemical profiling; performed FTIR analysis for functional group characterization.</li>
+            <li><strong>Production & Optimization:</strong> Designed and executed fermentation batches to optimize carbon and nitrogen sources, resulting in enhanced biosurfactant yields.</li>
+            <li><strong>Analytical Testing:</strong> Performed Oil Displacement, Emulsification Index (E24), and surface tension assays to validate product potency.</li>
+            <li><strong>Compliance:</strong> Maintained meticulous laboratory records and strictly followed GLP and BSL-2 safety protocols throughout the project.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-tag">Research Highlights</div>
+    <h2 class="section-title">Key <em>Projects</em></h2>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <span class="project-emoji">🧪</span>
+        <div class="project-title">Biosurfactant Production & Optimization</div>
+        <p class="project-desc">Designed and executed multi-variable fermentation experiments optimizing carbon and nitrogen sources to maximize biosurfactant yields from the novel Isolate DD9.</p>
+        <div class="project-tags">
+          <span class="project-tag">Fermentation</span>
+          <span class="project-tag">Media Optimization</span>
+          <span class="project-tag">Bioprocess</span>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-1">
+        <span class="project-emoji">🔬</span>
+        <div class="project-title">Strain Characterization (Isolate DD9)</div>
+        <p class="project-desc">Isolated, screened and fully characterized a novel biosurfactant-producing bacterial strain from oil-contaminated soil using morphological, biochemical, and FTIR analysis.</p>
+        <div class="project-tags">
+          <span class="project-tag">FTIR</span>
+          <span class="project-tag">Gram Staining</span>
+          <span class="project-tag">Biochemical Profiling</span>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-2">
+        <span class="project-emoji">🌱</span>
+        <div class="project-title">Bioremediation & Agricultural Applications</div>
+        <p class="project-desc">Investigated practical applications of purified biosurfactants in soil bioremediation and as agricultural bio-stimulants, validating potency via E24, surface tension, and oil displacement assays.</p>
+        <div class="project-tags">
+          <span class="project-tag">Bioremediation</span>
+          <span class="project-tag">E24 Assay</span>
+          <span class="project-tag">Agriculture</span>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-3">
+        <span class="project-emoji">📊</span>
+        <div class="project-title">QC Analytical Testing Protocol</div>
+        <p class="project-desc">Developed and maintained a rigorous QC testing framework encompassing sterilization validation, UV-Vis spectrophotometry, agar well diffusion, and full GLP documentation under BSL-2 conditions.</p>
+        <div class="project-tags">
+          <span class="project-tag">GLP</span>
+          <span class="project-tag">UV-Vis</span>
+          <span class="project-tag">BSL-2</span>
+          <span class="project-tag">QC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-tag">Academic Background</div>
+    <h2 class="section-title">Education & <em>Languages</em></h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-degree">Master of Science in Microbiology</div>
+        <div class="edu-institution">KBS Commerce and Nataraj Professional Sciences College / VNSGU-Surat</div>
+        <span class="edu-score">SGPA 7/10 · 64% (Sem 3)</span>
+      </div>
+      <div class="edu-card reveal reveal-delay-1">
+        <div class="edu-degree">Bachelor of Science in Microbiology</div>
+        <div class="edu-institution">KBS Commerce and Nataraj Professional Sciences College / VNSGU-Surat</div>
+        <span class="edu-score">CGPA 6.38/10 · 59%</span>
+      </div>
+      <div class="edu-card reveal reveal-delay-2">
+        <div class="edu-degree">HSC — Class XII</div>
+        <div class="edu-institution">Gujarat Secondary and Higher Secondary Education Board</div>
+        <span class="edu-score">71%</span>
+      </div>
+      <div class="edu-card reveal reveal-delay-3">
+        <div class="edu-degree">SSC — Class X</div>
+        <div class="edu-institution">Gujarat Secondary and Higher Secondary Education Board</div>
+        <span class="edu-score">59%</span>
+      </div>
+    </div>
+    <div class="lang-grid reveal">
+      <div class="lang-badge"><span class="lang-flag">🇬🇧</span> English</div>
+      <div class="lang-badge"><span class="lang-flag">🇮🇳</span> Hindi</div>
+      <div class="lang-badge"><span class="lang-flag">🇮🇳</span> Marathi</div>
+      <div class="lang-badge"><span class="lang-flag">🇮🇳</span> Gujarati</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Let's <em>Connect</em></h2>
+    <div class="contact-avatar-wrap">
+      <div class="avatar-ring">
+        <div class="ripple"></div>
+        <div class="ripple"></div>
+        <div class="ripple"></div>
+        <div class="avatar-circle">DS</div>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <a href="tel:+917698126374" class="contact-card reveal">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-info-title">Phone</div>
+          <div class="contact-info-val">+91 7698126374</div>
+        </div>
+      </a>
+      <a href="mailto:shewaledisha03@gmail.com" class="contact-card reveal reveal-delay-1">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-info-title">Email</div>
+          <div class="contact-info-val">shewaledisha03@gmail.com</div>
+        </div>
+      </a>
+      <div class="contact-card reveal reveal-delay-2">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-info-title">Location</div>
+          <div class="contact-info-val">Bhidbhanjan Parshwanath Jain Society, GIDC Vapi, Gujarat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Disha Shewale · Microbiologist · Crafted with care</p>
+  </div>
+</footer>
+
+<script>
+// ===== LOADER =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('fade-out');
+  }, 2200);
+});
+
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('a,button,.btn-primary,.btn-outline,.skill-category,.project-card,.edu-card,.contact-card,.timeline-card,.chip,.lang-badge').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1.5)';
+    ring.style.borderColor = 'var(--gold-light)';
+    ring.style.opacity = '0.9';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.borderColor = 'var(--gold)';
+    ring.style.opacity = '0.6';
+  });
+});
+
+// ===== NAVBAR =====
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== MOBILE NAV =====
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+// ===== PARTICLE CANVAS =====
+(function() {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, pts;
+  const GOLD = '212,168,67';
+  const WHITE = '180,180,200';
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = document.documentElement.scrollHeight;
+    init();
+  }
+  function init() {
+    const count = Math.floor((W * H) / 22000);
+    pts = Array.from({length: count}, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      r: Math.random() * 1.5 + 0.5,
+      color: Math.random() > 0.6 ? GOLD : WHITE
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const scroll = window.scrollY;
+    const vH = window.innerHeight;
+    const visible = pts.filter(p => p.y > scroll - 100 && p.y < scroll + vH + 100);
+    // lines
+    for (let i = 0; i < visible.length; i++) {
+      for (let j = i + 1; j < visible.length; j++) {
+        const dx = visible[i].x - visible[j].x;
+        const dy = visible[i].y - visible[j].y;
+        const dist = Math.sqrt(dx*dx+dy*dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(${GOLD},${(1-dist/120)*0.12})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(visible[i].x, visible[i].y);
+          ctx.lineTo(visible[j].x, visible[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    // dots
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.color},0.5)`;
+      ctx.fill();
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', () => { resize(); });
+  resize(); draw();
+})();
+
+// ===== 3D CARD TILT =====
+const heroCard = document.getElementById('heroCard');
+if (heroCard) {
+  heroCard.addEventListener('mousemove', e => {
+    const rect = heroCard.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    heroCard.style.transform = `perspective(800px) rotateY(${x*12}deg) rotateX(${-y*10}deg) translateY(-8px)`;
+    heroCard.style.animation = 'none';
+  });
+  heroCard.addEventListener('mouseleave', () => {
+    heroCard.style.transform = '';
+    heroCard.style.animation = '';
+  });
+}
+
+// ===== SCROLL REVEAL =====
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ===== SKILL BARS =====
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skill-category').forEach(cat => barObs.observe(cat));
+</script>
+</body>
+</html>
